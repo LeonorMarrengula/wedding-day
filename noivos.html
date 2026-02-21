@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convite de Casamento | Roberto & Eunice</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(to bottom right,#fff8f8,#fbeaea);
+  color:#3b3b3b;
+  text-align:center;
+}
+
+.container{
+  max-width:800px;
+  margin:auto;
+  padding:60px 20px;
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:3em;
+  color:#a67878;
+  margin:0;
+}
+
+h2{
+  letter-spacing:6px;
+  font-weight:500;
+  color:#a67878;
+}
+
+.divider{
+  width:60px;
+  height:2px;
+  background:#a67878;
+  margin:25px auto;
+}
+
+p{
+  line-height:1.8;
+  max-width:700px;
+  margin:15px auto;
+}
+
+.programa{
+  text-transform:uppercase;
+  letter-spacing:6px;
+  color:#a67878;
+  margin-top:50px;
+}
+
+.detalhes{
+  margin-top:20px;
+  line-height:2;
+}
+
+.hearts{
+  font-size:1.8em;
+  margin:20px 0;
+  color:#b46b6b;
+}
+
+.botao{
+  display:inline-block;
+  margin-top:40px;
+  background:#a67878;
+  color:#fff;
+  padding:12px 35px;
+  border-radius:30px;
+  text-decoration:none;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.botao:hover{
+  background:#b58383;
+}
+
+.form-area{
+  display:none;
+  margin-top:40px;
+  background:#fff6f6;
+  padding:30px;
+  border-radius:15px;
+}
+
+input,select,textarea{
+  width:90%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:8px;
+  border:1px solid #d1b6b6;
+}
+
+input[type="submit"]{
+  background:#b46b6b;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+
+input[type="submit"]:hover{
+  background:#a14e4e;
+}
+
+footer{
+  margin-top:60px;
+  font-size:.9em;
+  color:#999;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>C O N V I T E</h2>
+<h1>Roberto<br>&<br>Eunice</h1>
+<div class="divider"></div>
+
+<p><strong>Com a bênção de Deus e de nossos pais</strong></p>
+
+<p><strong>Londoze Andela Marrengula</strong> e <strong>Leonor Dotane Cumbe</strong><br>
+<strong>(Em memória) Elias Mandlate</strong> e <strong>Emília Arlindo Maria</strong></p>
+
+<p>Convidamos com alegria para celebrar connosco o nosso casamento.</p>
+
+<p><strong>Data:</strong> 3 e 4 de Maio de 2026</p>
+
+<p><em>
+“Porém, desde o princípio da criação, Deus os fez homem e mulher...
+Portanto, o que Deus uniu não o separe o homem.”<br>
+<strong>— Marcos 10:6–10</strong>
+</em></p>
+
+<p><em>
+“O casamento não é a união de duas pessoas perfeitas,
+mas a união de duas pessoas que se compreendem.”
+<br><strong>— Augusto Branco</strong>
+</em></p>
+
+<div class="programa">Programa</div>
+
+<div class="detalhes">
+<strong>Cerimónia Religiosa:</strong> 09:00<br>
+Igreja IASD – Nhampossa, Inhambane<br><br>
+
+<strong>Copo de Água:</strong> 13:00<br>
+Salão de Eduardo Mondlane, Cidade de Inhambane
+</div>
+
+<div class="hearts">💍💞💍</div>
+
+<a class="botao" onclick="mostrarFormulario()">Confirmar Presença</a>
+
+<div id="formulario" class="form-area">
+<h3>Confirme a sua presença</h3>
+
+<form id="rsvpForm">
+<input type="text" name="nome" placeholder="Seu nome completo" required>
+<input type="text" name="telefone" placeholder="Contacto (+258...)" required>
+
+<select name="confirmacao" required>
+<option value="">-- Selecione --</option>
+<option value="Confirmado">Confirmarei presença</option>
+<option value="Nao vai">Não poderei comparecer</option>
+</select>
+
+<input type="number" name="acompanhantes" min="0" placeholder="Nº de acompanhantes">
+
+<textarea name="mensagem" rows="3" placeholder="Mensagem aos noivos (opcional)"></textarea>
+
+<input type="submit" value="Enviar Confirmação">
+</form>
+</div>
+
+<footer>
+Feito com amor por Roberto & Eunice 💕
+</footer>
+
+</div>
+
+<script>
+function mostrarFormulario(){
+  document.getElementById("formulario").style.display="block";
+  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+}
+
+document.getElementById("rsvpForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+
+  const formData = {
+    nome:this.nome.value,
+    telefone:this.telefone.value,
+    confirmacao:this.confirmacao.value,
+    acompanhantes:this.acompanhantes.value,
+    mensagem:this.mensagem.value
+  };
+
+  const response = await fetch("https://script.google.com/macros/s/AKfycbzZQ0AiIdDzRMHuWNplVX_ECSH-1iZqYGbQFQWnYsSlj-sVQI-F_dp88YyDn_hIuwJ5fQ/exec",{
+    method:"POST",
+    body:JSON.stringify(formData)
+  });
+
+  const result = await response.json();
+
+  if(result.status==="success"){
+    alert("Presença confirmada com sucesso! 🎉");
+    this.reset();
+  }else if(result.status==="duplicate"){
+    alert("Você já confirmou presença.");
+  }else{
+    alert("Erro ao enviar confirmação.");
+  }
+});
+</script>
+
+</body>
+</html>
